@@ -18,7 +18,7 @@ import Contactus from "../Contact/Contactus";
 import Aboutus from "../About/Aboutus";
 import Footer from "../Footer/footer";
 
-function LandingPage({ innerRef }) {
+function Landingpage({ innerRef }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
@@ -261,4 +261,4 @@ useEffect(() => {
   );
 }
 
-export default LandingPage;
+export default Landingpage;

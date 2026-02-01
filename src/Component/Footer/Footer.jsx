@@ -10,10 +10,9 @@ import {
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
-function Footer({ goHome, goAbout, goServices, goContact }) {
+function footer({ goHome, goAbout, goServices, goContact }) {
   return (
     <footer className="main-footer">
-      
       <div className="footer-top">
 
         {/* Brand Info */}
@@ -91,4 +90,4 @@ function Footer({ goHome, goAbout, goServices, goContact }) {
   );
 }
 
-export default Footer;
+export default footer;
