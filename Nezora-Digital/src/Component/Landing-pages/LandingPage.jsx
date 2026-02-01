@@ -22,23 +22,18 @@ function LandingPage({ innerRef }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
-  const aboutRef = useRef(null);
-  const servicesRef = useRef(null);
-  const contactRef = useRef(null);
-  const footerRef = useRef(null);
+const footerRef = useRef(null);
+const homeRef = useRef(null);
+const aboutRef = useRef(null);
+const servicesRef = useRef(null);
+const contactRef = useRef(null);
+
 
   const scrollToSection = (ref) => {
     ref.current.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
   };
- useEffect(() => {
-  const sections = [
-    { id: "home", ref: null },
-    { id: "about", ref: aboutRef },
-    { id: "services", ref: servicesRef },
-    { id: "contact", ref: contactRef },
-  ];
-
+useEffect(() => {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -47,17 +42,28 @@ function LandingPage({ innerRef }) {
         }
       });
     },
-    { threshold: 0.5 }
+    {
+      rootMargin: "-40% 0px -40% 0px", // 🔥 key fix
+    }
   );
-    sections.forEach(({ ref, id }) => {
-    if (ref?.current) {
-      ref.current.dataset.section = id;
+
+  const sectionRefs = [
+    homeRef,
+    aboutRef,
+    servicesRef,
+    contactRef,
+  ];
+
+  sectionRefs.forEach((ref) => {
+    if (ref.current) {
       observer.observe(ref.current);
     }
   });
 
   return () => observer.disconnect();
 }, []);
+
+
 
   return (
     <>
@@ -102,9 +108,6 @@ function LandingPage({ innerRef }) {
     </div>
   </div>
 </div>
-
-
-
       <header className="main">
         <div
           className="L-img"
@@ -112,7 +115,6 @@ function LandingPage({ innerRef }) {
         >
           <img src={logo} alt="Logo" />
         </div>
-
         <div
           className={`hamburger ${menuOpen ? "open" : ""}`}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -121,27 +123,22 @@ function LandingPage({ innerRef }) {
           <span></span>
           <span></span>
         </div>
-
-
-        <nav className={`nav ${menuOpen ? "open" : ""}`}>
-          <span onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-            Home
-          </span>
-          <span onClick={() => scrollToSection(aboutRef)}>About Us</span>
-          <span onClick={() => scrollToSection(servicesRef)}>Our Services</span>
-          <span>Portfolio</span>
-          <span onClick={() => scrollToSection(contactRef)}>Contact</span>
-{/*           
-          <button className="nav-head-button"> +91 777-500-4428</button>
-          <button className="nav-head-button">info@diginexmedia.in</button> */}
+         <nav className={`nav ${menuOpen ? "open" : ""}`}>
+          <span className={activeSection === "home" ? "active" : ""} onClick={() => scrollToSection(homeRef)}>Home</span>
+          <span className={activeSection === "about" ? "active" : ""} onClick={() => scrollToSection(aboutRef)}>About Us</span>
+          <span className={activeSection === "services" ? "active" : ""} onClick={() => scrollToSection(servicesRef)}>Our Services</span>
+          <span onClick={() => alert("Coming Soon 🚀")}>Portfolio</span>
+          <span className={activeSection === "contact" ? "active" : ""} onClick={() => scrollToSection(contactRef)} >Contact</span>
           <button className="primary-btn-nav" onClick={() => scrollToSection(contactRef)}>Get free demo</button>
-      
+{/*    
+          <button className="nav-head-button"> +91 777-500-4428</button>
+          <button className="nav-head-button">info@diginexmedia.in</button> */}     
         </nav>
       </header>
 
       {/* ================= HERO SECTION ================= */}
       {/* ================= HERO SECTION ================= */}
-<section className="hero">
+<section className="hero" ref={homeRef}>
 
   {/* Background Video */}
   <video
@@ -238,20 +235,27 @@ function LandingPage({ innerRef }) {
       </section>
 
       {/* ================= OTHER SECTIONS ================= */}
-      <div ref={aboutRef}>
-        <Aboutus />
-      </div>
+     <section ref={aboutRef} data-section="about">
+  <Aboutus />
+</section>
 
-      <div ref={servicesRef}>
-        <Services />
-      </div>
+<section ref={servicesRef} data-section="services">
+  <Services />
+</section>
 
-      <div ref={contactRef}>
-        <Contactus />
-      </div>
+<section ref={contactRef} data-section="contact">
+  <Contactus />
+</section>
+
 
       <div ref={footerRef}>
-        <Footer />
+      <Footer
+  goHome={() => scrollToSection(homeRef)}
+  goAbout={() => scrollToSection(aboutRef)}
+  goServices={() => scrollToSection(servicesRef)}
+  goContact={() => scrollToSection(contactRef)}
+/>
+
       </div>
     </>
   );

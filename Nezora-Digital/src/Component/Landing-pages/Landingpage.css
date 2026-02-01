@@ -171,6 +171,15 @@
   z-index: 1;
 }
 
+.nav span.active {
+  color: #4BC387;
+  font-weight: 500;
+}
+
+.nav span.active::after {
+  width: 100%;
+}
+
 .hero-bg-video {
   position: absolute;
   inset: 0;

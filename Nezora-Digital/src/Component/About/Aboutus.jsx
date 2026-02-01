@@ -1,42 +1,33 @@
 import React from "react";
 import "./Aboutus.css";
+import dnaImage from "../../assets/our-dna.jpg";
 
 function Aboutus({ innerRef }) {
   return (
     <section ref={innerRef} className="about-section">
       <div className="about-container">
 
-        {/* LEFT : ARROW + TARGET */}
-        <div className="target-area">
-
-          {/* Arrow line */}
-          <div className="arrow-line"></div>
-
-          {/* Arrow head */}
-          <div className="arrow-head">➤</div>
-
-          {/* Target */}
-          <div className="target">
-            <div className="ring ring-outer"></div>
-            <div className="ring ring-inner"></div>
-            <div className="bullseye"></div>
-          </div>
+        {/* LEFT : IMAGE */}
+        <div className="about-image">
+          <img src={dnaImage} alt="Our DNA" />
         </div>
 
-        {/* RIGHT : CONTENT */}
+        {/* RIGHT : CONTENT (UNCHANGED) */}
         <div className="about-content">
           <h1>About Us</h1>
 
           <p>
-                <strong>DigiNex Media</strong> is a full-service digital marketing
+            <strong>DigiNex Media</strong> is a full-service digital marketing
             agency focused on helping brands grow and succeed in the digital
             space. We work closely with businesses to build strong online
             presence through strategic planning, creative execution, and
             performance-driven marketing solutions.
           </p>
+
           <br />
+
           <p>
-                From social media and influencer marketing to performance ads,
+            From social media and influencer marketing to performance ads,
             branding, web design, SEO, and lead generation, we provide end-to-end
             digital services under one roof. By combining creativity with data
             and insights, we help brands connect, perform, and grow with
@@ -45,6 +36,43 @@ function Aboutus({ innerRef }) {
         </div>
 
       </div>
+
+      {/* ================= MISSION VISION COMMITMENT ================= */}
+<section className="mvc-section">
+  <h2 className="mvc-heading">Our Purpose</h2>
+
+  <div className="mvc-cards">
+
+    <div className="mvc-card">
+      {/* <div className="mvc-icon">🧭</div> */}
+      <h3>Our Mission</h3>
+      <p>
+        To empower brands with clear digital strategies, creative execution,
+        and measurable results that drive consistent growth.
+      </p>
+    </div>
+
+    <div className="mvc-card">
+      {/* <div className="mvc-icon">👁️</div> */}
+      <h3>Our Vision</h3>
+      <p>
+        To become a trusted digital growth partner for businesses by building
+        brands that connect, perform, and lead in the digital era.
+      </p>
+    </div>
+
+    <div className="mvc-card">
+      {/* <div className="mvc-icon">🤝</div> */}
+      <h3>Our Commitment</h3>
+      <p>
+        We commit to transparency, long-term partnerships, and strategies that
+        deliver real value — not shortcuts.
+      </p>
+    </div>
+
+  </div>
+</section>
+
     </section>
   );
 }
